@@ -1,6 +1,7 @@
 const PROBLEMS = [
   {
     id: "tawakkalna-account",
+    accent: "blue",
     title: "لا أعرف حساب الطالب أو البريد التعليمي",
     desc: "استخراج اسم المستخدم وكلمة المرور لأول مرة من توكلنا",
     icon: `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
@@ -49,6 +50,7 @@ const PROBLEMS = [
   },
   {
     id: "forgot-password",
+    accent: "teal",
     title: "نسيت كلمة المرور أو أريد تغييرها",
     desc: "استعادة كلمة السر عبر توكلنا أو مايكروسوفت",
     icon: `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
@@ -92,6 +94,7 @@ const PROBLEMS = [
   },
   {
     id: "account-locked",
+    accent: "amber",
     title: "رسالة «الحساب خطأ» أو «الحساب مقفل»",
     desc: "فك قفل حساب مايكروسوفت وتصحيح طريقة الدخول",
     icon: `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
@@ -126,6 +129,7 @@ const PROBLEMS = [
   },
   {
     id: "authenticator-mfa",
+    accent: "indigo",
     title: "طلب تطبيق التوثيق (Authenticator)",
     desc: "مشكلة المصادقة الثنائية أو تغيير الجوال",
     icon: `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
@@ -164,6 +168,7 @@ const PROBLEMS = [
   },
   {
     id: "shared-phone",
+    accent: "emerald",
     title: "أكثر من طالب على نفس الجوال",
     desc: "تعارض حسابات الإخوة في مدرستي وتيمز",
     icon: `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
@@ -208,6 +213,7 @@ const PROBLEMS = [
   },
   {
     id: "teams-not-opening",
+    accent: "rose",
     title: "لا تفتح الحصة في مايكروسوفت تيمز",
     desc: "رسالة «أنت غير مسجل» أو تعليق التطبيق على الجوال",
     icon: `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`,
@@ -296,6 +302,7 @@ function renderHomeCards() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "problem-card";
+    btn.dataset.accent = problem.accent || "teal";
     btn.innerHTML = `
       <span class="problem-icon">${problem.icon}</span>
       <span class="problem-card-text">
