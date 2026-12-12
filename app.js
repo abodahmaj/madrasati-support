@@ -523,5 +523,13 @@ els.btnBackHome.addEventListener("click", goHome);
 els.btnNextStep.addEventListener("click", nextStep);
 els.btnPrevStep.addEventListener("click", prevStep);
 
+function syncTimeBasedTheme() {
+  const hour = new Date().getHours();
+  document.documentElement.dataset.theme = hour >= 6 && hour < 18 ? "light" : "dark";
+}
+
+syncTimeBasedTheme();
+window.setInterval(syncTimeBasedTheme, 60000);
+
 renderHomeCards();
 renderCurrentView();
