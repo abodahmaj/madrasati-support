@@ -212,6 +212,47 @@ const PROBLEMS = [
     ]
   },
   {
+    id: "browser-cleanup",
+    accent: "teal",
+    title: "خطأ تسجيل الدخول من نفس المتصفح (تنظيف المتصفح)",
+    desc: "تداخل جلسات أكثر من طالب ومسح الكوكيز في كروم وسفاري",
+    icon: `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+    steps: [
+      {
+        title: "لماذا يظهر خطأ عند دخول أكثر من طالب من نفس المتصفح؟",
+        body: `<p>يحتفظ المتصفح ببيانات وجلسة الطالب الأول (Cookies)، وعند محاولة دخول الطالب الثاني يحدث تعارض في جلسة مايكروسوفت فتظهر رسالة خطأ أو يُفتح الحساب السابق تلقائياً.</p>`,
+        tip: "قبل تنظيف المتصفح، جرّب الضغط على «تسجيل الخروج» من منصة مدرستي، أو اختر «استخدام حساب آخر» إذا ظهرت قائمة الحسابات."
+      },
+      {
+        title: "تنظيف متصفح جوجل كروم (Chrome)",
+        body: `<ul>
+                <li><strong>على الجوال:</strong> افتح كروم ← النقاط الثلاث (⋮) ← <strong>الإعدادات</strong> ← <strong>الخصوصية والأمان</strong> ← <strong>محو بيانات التصفح</strong> ← حدد <strong>ملفات تعريف الارتباط (Cookies)</strong> و<strong>الصور والملفات المخزنة مؤقتاً (Cache)</strong> ← <strong>مسح البيانات</strong>.</li>
+                <li><strong>على الكمبيوتر:</strong> اضغط <span dir="ltr">Ctrl + Shift + Delete</span> ← اختر <strong>جميع الأوقات</strong> ← حدد الكوكيز والملفات المؤقتة فقط (اترك كلمات المرور دون تحديد) ← <strong>محو البيانات</strong>.</li>
+               </ul>`
+      },
+      {
+        title: "تنظيف متصفح سفاري (Safari) على الآيفون والآيباد",
+        body: `<ol>
+                <li>افتح <strong>الإعدادات (Settings)</strong> في الجهاز ← اختر <strong>Safari</strong>.</li>
+                <li>اضغط على <strong>«مسح سجل التاريخ وبيانات الموقع»</strong> وأكّد الاختيار.</li>
+               </ol>`,
+        tip: "لمسح بيانات مدرستي ومايكروسوفت فقط دون باقي المواقع: الإعدادات ← Safari ← متقدم ← بيانات الموقع ← ابحث عن madrasati و microsoft واحذفها."
+      },
+      {
+        title: "الحل الدائم لمنع تكرار المشكلة مستقبلاً",
+        body: `<ul>
+                <li><strong>على الجوال:</strong> افتح حساب الطالب الثاني في <strong>«نافذة تصفح خفي» (Incognito / Private)</strong> أو استخدم متصفحاً ثانياً (مثلاً Chrome للأول وSafari أو Edge للثاني).</li>
+                <li><strong>على الكمبيوتر:</strong> استخدم ميزة <strong>الملفات الشخصية (Profiles)</strong> في كروم أو إيدج بإنشاء ملف مستقل باسم كل طالب من أيقونة الصورة أعلى المتصفح.</li>
+               </ul>`,
+        video: {
+          title: "فيديو: تسجيل الدخول بأكثر من حساب على نفس المتصفح وفي نفس الوقت",
+          url: "https://www.youtube.com/watch?v=cq1KrVrYxNY"
+        },
+        isFinal: true
+      }
+    ]
+  },
+  {
     id: "teams-not-opening",
     accent: "rose",
     title: "لا تفتح الحصة في مايكروسوفت تيمز",
