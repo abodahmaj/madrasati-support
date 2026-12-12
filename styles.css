@@ -109,12 +109,13 @@ li {
 
 /* الهيدر الرسمي */
 .site-header {
-  background: linear-gradient(135deg, #004743 0%, var(--moe-teal) 60%, #00857d 100%);
-  color: #ffffff;
-  border-bottom: 3px solid #d4af37;
-  box-shadow: var(--shadow-md);
-  padding: 0.95rem 1rem;
-  padding-top: max(0.95rem, env(safe-area-inset-top, 0px));
+  background: #ffffff;
+  color: var(--text-main);
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, #1d70a2 0%, #2a9d8f 55%, #37a86b 100%) 1;
+  box-shadow: var(--shadow-sm);
+  padding: 0.9rem 1rem;
+  padding-top: max(0.9rem, env(safe-area-inset-top, 0px));
 }
 
 .header-inner {
@@ -131,15 +132,15 @@ li {
 }
 
 .moe-logo {
-  inline-size: clamp(66px, 16vw, 84px);
-  aspect-ratio: 54 / 42;
+  inline-size: clamp(105px, 26vw, 145px);
+  aspect-ratio: 7 / 5;
   object-fit: contain;
 }
 
 .brand-divider {
   inline-size: 1.5px;
   block-size: 2.5rem;
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--border-subtle);
 }
 
 .school-identity {
@@ -150,13 +151,13 @@ li {
 
 .school-label {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
   font-weight: 500;
 }
 
 .school-name {
   font-size: clamp(1.08rem, 0.92rem + 1vw, 1.4rem);
-  color: #ffffff;
+  color: #135a7a;
   font-weight: 800;
 }
 
@@ -497,6 +498,50 @@ body.wizard-active .page-main {
   border: 0;
   display: block;
   background: #000000;
+}
+
+.video-facade-btn {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: #0f1716;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.video-facade-thumb {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.video-facade-btn:hover .video-facade-thumb {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.video-play-circle {
+  inline-size: 64px;
+  block-size: 46px;
+  border-radius: 14px;
+  background: rgba(217, 4, 41, 0.94);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
 /* سؤال التحقق في الخطوة الأخيرة */

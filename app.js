@@ -312,9 +312,9 @@ function renderHomeCards() {
   els.problemsGrid.appendChild(fragment);
 }
 
-function getYouTubeEmbedUrl(url) {
+function getYouTubeId(url) {
   const match = url.match(/(?:watch\?v=|shorts\/)([A-Za-z0-9_-]{6,})/);
-  return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : url;
+  return match ? match[1] : null;
 }
 
 function renderCurrentView() {
@@ -366,26 +366,46 @@ function renderCurrentView() {
     }
 
     if (step.video) {
+      const vidId = getYouTubeId(step.video.url);
       const vidEl = document.createElement("div");
       vidEl.className = "video-embed-card";
-      const embedUrl = getYouTubeEmbedUrl(step.video.url);
-      vidEl.innerHTML = `
-        <div class="video-embed-header">
-          <div class="video-embed-title">
-            <span class="video-badge">فيديو</span>
-            <span>${step.video.title}</span>
+      if (vidId) {
+        const thumbUrl = `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`;
+        const embedUrl = `https://www.youtube.com/embed/${vidId}?autoplay=1&rel=0`;
+        vidEl.innerHTML = `
+          <div class="video-embed-header">
+            <div class="video-embed-title">
+              <span class="video-badge">فيديو</span>
+              <span>${step.video.title}</span>
+            </div>
+            <a class="video-external-link" href="${step.video.url}" target="_blank" rel="noopener noreferrer">فتح في يوتيوب</a>
           </div>
-          <a class="video-external-link" href="${step.video.url}" target="_blank" rel="noopener noreferrer">فتح في يوتيوب</a>
-        </div>
-        <iframe
-          class="video-embed-frame"
-          src="${embedUrl}"
-          title="${step.video.title}"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
-      `;
+          <div class="video-player-slot">
+            <button type="button" class="video-facade-btn" aria-label="تشغيل ${step.video.title}">
+              <img class="video-facade-thumb" src="${thumbUrl}" alt="${step.video.title}" width="480" height="360" loading="lazy">
+              <span class="video-play-overlay" aria-hidden="true">
+                <span class="video-play-circle">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>
+                </span>
+              </span>
+            </button>
+          </div>
+        `;
+        const facadeBtn = vidEl.querySelector(".video-facade-btn");
+        const slot = vidEl.querySelector(".video-player-slot");
+        facadeBtn.addEventListener("click", () => {
+          slot.innerHTML = `
+            <iframe
+              class="video-embed-frame"
+              src="${embedUrl}"
+              title="${step.video.title}"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          `;
+        });
+      }
       els.stepExtra.appendChild(vidEl);
     }
 
