@@ -312,6 +312,11 @@ function renderHomeCards() {
   els.problemsGrid.appendChild(fragment);
 }
 
+function getYouTubeEmbedUrl(url) {
+  const match = url.match(/(?:watch\?v=|shorts\/)([A-Za-z0-9_-]{6,})/);
+  return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : url;
+}
+
 function renderCurrentView() {
   els.viewHome.hidden = state.view !== "home";
   els.viewWizard.hidden = state.view !== "wizard";
@@ -361,12 +366,26 @@ function renderCurrentView() {
     }
 
     if (step.video) {
-      const vidEl = document.createElement("a");
-      vidEl.className = "video-link-card";
-      vidEl.href = step.video.url;
-      vidEl.target = "_blank";
-      vidEl.rel = "noopener noreferrer";
-      vidEl.innerHTML = `<span class="video-badge">يوتيوب</span><span>${step.video.title}</span>`;
+      const vidEl = document.createElement("div");
+      vidEl.className = "video-embed-card";
+      const embedUrl = getYouTubeEmbedUrl(step.video.url);
+      vidEl.innerHTML = `
+        <div class="video-embed-header">
+          <div class="video-embed-title">
+            <span class="video-badge">فيديو</span>
+            <span>${step.video.title}</span>
+          </div>
+          <a class="video-external-link" href="${step.video.url}" target="_blank" rel="noopener noreferrer">فتح في يوتيوب</a>
+        </div>
+        <iframe
+          class="video-embed-frame"
+          src="${embedUrl}"
+          title="${step.video.title}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      `;
       els.stepExtra.appendChild(vidEl);
     }
 

@@ -109,11 +109,12 @@ li {
 
 /* الهيدر الرسمي */
 .site-header {
-  background: #ffffff;
-  border-bottom: 3px solid var(--moe-teal);
-  box-shadow: var(--shadow-sm);
-  padding: 0.85rem 1rem;
-  padding-top: max(0.85rem, env(safe-area-inset-top, 0px));
+  background: linear-gradient(135deg, #004743 0%, var(--moe-teal) 60%, #00857d 100%);
+  color: #ffffff;
+  border-bottom: 3px solid #d4af37;
+  box-shadow: var(--shadow-md);
+  padding: 0.95rem 1rem;
+  padding-top: max(0.95rem, env(safe-area-inset-top, 0px));
 }
 
 .header-inner {
@@ -130,15 +131,15 @@ li {
 }
 
 .moe-logo {
-  inline-size: clamp(110px, 28vw, 155px);
-  aspect-ratio: 2 / 1;
+  inline-size: clamp(66px, 16vw, 84px);
+  aspect-ratio: 54 / 42;
   object-fit: contain;
 }
 
 .brand-divider {
-  inline-size: 2px;
+  inline-size: 1.5px;
   block-size: 2.5rem;
-  background: var(--border-subtle);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .school-identity {
@@ -149,13 +150,13 @@ li {
 
 .school-label {
   font-size: 0.82rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.85);
   font-weight: 500;
 }
 
 .school-name {
-  font-size: clamp(1.05rem, 0.9rem + 1vw, 1.35rem);
-  color: var(--moe-teal-dark);
+  font-size: clamp(1.08rem, 0.92rem + 1vw, 1.4rem);
+  color: #ffffff;
   font-weight: 800;
 }
 
@@ -172,36 +173,44 @@ body.wizard-active .page-main {
   padding-bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
 }
 
-/* تنبيه السياسة المدرسية */
+/* بطاقة الإرشادات الترحيبية */
 .notice-banner {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  background: var(--accent-gold-bg);
-  border: 1.5px solid var(--accent-gold-border);
-  border-inline-start: 5px solid var(--accent-gold);
-  border-radius: var(--radius-md);
-  padding: 0.9rem 1rem;
-  margin-bottom: 1.35rem;
+  gap: 0.85rem;
+  background: linear-gradient(135deg, #ffffff 0%, #eef8f6 100%);
+  border: 1px solid #c5e3de;
+  border-inline-start: 5px solid var(--moe-teal);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.4rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .notice-icon {
-  color: var(--accent-gold);
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 12px;
+  background: var(--moe-teal);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
-  margin-top: 0.15rem;
 }
 
 .notice-text strong {
   display: block;
-  color: #6b4c00;
-  font-size: 0.96rem;
-  margin-bottom: 0.2rem;
+  color: var(--moe-teal-dark);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
 }
 
 .notice-text p {
   margin: 0;
-  font-size: 0.92rem;
-  color: #4d3800;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  line-height: 1.7;
 }
 
 .hero-intro {
@@ -433,31 +442,61 @@ body.wizard-active .page-main {
   color: #ffffff;
 }
 
-.video-link-card {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: #fff5f5;
-  border: 1.5px solid #f5c6cb;
+.video-embed-card {
+  background: #f9fbfb;
+  border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 0.8rem 0.95rem;
-  text-decoration: none;
-  color: #7a121b;
-  font-weight: 700;
-  font-size: 0.93rem;
+  overflow: hidden;
 }
 
-.video-link-card:hover {
-  background: #ffe8ea;
+.video-embed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.video-embed-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-main);
 }
 
 .video-badge {
   background: #d90429;
   color: #fff;
-  border-radius: 8px;
-  padding: 0.35rem 0.55rem;
-  font-size: 0.78rem;
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.76rem;
   flex-shrink: 0;
+}
+
+.video-external-link {
+  font-size: 0.82rem;
+  color: var(--moe-teal-dark);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.video-external-link:hover {
+  text-decoration: underline;
+}
+
+.video-embed-frame {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  background: #000000;
 }
 
 /* سؤال التحقق في الخطوة الأخيرة */
